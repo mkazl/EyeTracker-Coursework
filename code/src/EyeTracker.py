@@ -13,8 +13,8 @@ from pathlib import Path
 MIN_EYE_MOVEMENTS_PER_KEY = 20
 H_MIN_BITS_PER_BYTE = 6.637
 SAFETY_FACTOR = 3
-MIN_POOL_BYTES_128 = 60
-MIN_POOL_BYTES_256 = 117
+MIN_POOL_BYTES_128 = 128
+MIN_POOL_BYTES_256 = 256
 
 
 def min_pool_bytes_for_key(key_bits: int) -> int:

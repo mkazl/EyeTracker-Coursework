@@ -60,8 +60,8 @@ MIN_FRAMES    = 20         # Минимум фреймов для генерац
 NOISE_FLOOR   = 0.002      # Порог активности (амплитуда 0–1)
 H_MIN_BITS_PER_BYTE = 6.637
 SAFETY_FACTOR = 3
-MIN_POOL_BYTES_128 = 60
-MIN_POOL_BYTES_256 = 117
+MIN_POOL_BYTES_128 = 128
+MIN_POOL_BYTES_256 = 256
 
 
 def min_pool_bytes_for_key(key_bits: int) -> int:

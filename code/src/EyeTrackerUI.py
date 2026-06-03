@@ -34,15 +34,12 @@ from VoiceEntropy import (
 # Формула: MIN_BYTES = ceil(key_bits / H_min) * SAFETY_FACTOR
 #   H_MIN_BITS_PER_BYTE = 6.637   — консервативная оценка из SP800-90B
 #   SAFETY_FACTOR       = 3       — запас надёжности (NIST рекомендует ≥1.5)
-#
-#   128 бит: ceil(128 / 6.637) * 3 = ceil(19.28) * 3 = 20 * 3 = 60 байт
-#   256 бит: ceil(256 / 6.637) * 3 = ceil(38.57) * 3 = 39 * 3 = 117 байт
 
 H_MIN_BITS_PER_BYTE  = 6.637   # min-entropy из ea_non_iid, бит/байт
 SAFETY_FACTOR        = 3       # коэффициент запаса
 
-MIN_POOL_BYTES_128   = 60      # минимум байт пула для 128-бит ключа
-MIN_POOL_BYTES_256   = 117     # минимум байт пула для 256-бит ключа
+MIN_POOL_BYTES_128   = 128     # минимум байт пула для 128-бит ключа
+MIN_POOL_BYTES_256   = 256     # минимум байт пула для 256-бит ключа
 
 # Импорт PyQt5
 try:
@@ -380,7 +377,7 @@ class AudioVisualizerWidget(QWidget):
         painter.setRenderHint(QPainter.Antialiasing)
 
         painter.setPen(Qt.NoPen)
-        painter.setBrush(QColor("#1a1a1a"))
+        painter.setBrush(QBrush(QColor("#1a1a1a")))
         painter.drawRoundedRect(self.rect(), 8, 8)
 
         # Заголовок
@@ -1096,7 +1093,7 @@ class StatisticsWidget(QWidget):
         metrics_data = [
             ("total_frames", "Кадры", "0", "#2196F3"),
             ("movement_count", "Новые/всего", "0", "#4CAF50"),
-            ("entropy_bytes", "Пул 256", "0/117 Б", "#00BCD4"),
+            ("entropy_bytes", "Пул 256", "0/256 Б", "#00BCD4"),
             ("movement_rate", "Частота", "0%", "#FF9800"),
             ("data_quality", "Качество", "0%", "#9C27B0"),
             ("avg_magnitude", "Амплитуда", "0 px", "#F44336"),
